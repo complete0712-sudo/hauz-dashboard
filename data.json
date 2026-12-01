@@ -190,10 +190,10 @@
   ],
   "life": {
     "pay": {
-      "balance": 1733,
-      "today": 15,
+      "balance": 1853,
+      "today": 120,
       "expiring": 0,
-      "note": "12/1 출석 적립"
+      "note": "12/2 클릭 8건 적립"
     },
     "quizzes": [
       {
