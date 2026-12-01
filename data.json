@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T00:18:00+09:00",
+  "updatedAt": "2026-12-02T08:18:00+09:00",
   "brand": {
     "name": "하우즈",
     "latin": "HAUZ",
@@ -177,13 +177,14 @@
     {
       "label": "대기 소재",
       "date": null,
-      "title": "하이엔드 3컷 쇼츠",
-      "meta": "highend-3cut-shorts.mp4 · 유튜브·클립 업로드 대기",
+      "title": "하이엔드 3컷 · 펜스케치 3안 릴스",
+      "meta": "highend-3cut-shorts.mp4 · ai-sketch-redesign-reel.mp4 업로드 대기",
       "status": "대기",
       "state": "hold",
       "links": [
         "유튜브",
-        "클립"
+        "클립",
+        "인스타"
       ]
     }
   ],
