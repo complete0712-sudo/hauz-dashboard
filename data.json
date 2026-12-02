@@ -10,7 +10,7 @@
     "name": "김강민",
     "role": "대표"
   },
-  "todayNote": "오늘은 09:00 하남 미사 블로그 임시저장과 10:00 24평 4,400만 원 인스타 캐러셀, 대표 검수 2건",
+  "todayNote": "오늘은 09:00 블로그 임시저장 · 10:00 24평 4,400만 원 캐러셀, 대표 검수 2건",
   "tomorrowNote": "내일도 09:00 블로그 임시저장 · 10:00 인스타 전달 — 주제는 오늘 16:00 사진·현장 주소 확인 후 확정",
   "tomorrowFoot": "블로그 09:00 임시저장 · 인스타 10:00 전달",
   "routines": [
@@ -130,8 +130,7 @@
       "url": "https://form.naver.com/result/4BREtk7CObd",
       "mark": "폼",
       "tone": "bronze",
-      "note": "매시간 확인",
-      "auth": "알람"
+      "note": "매시간 확인"
     },
     {
       "key": "kakao",
@@ -140,8 +139,7 @@
       "url": "https://open.kakao.com/o/sNlpmxti",
       "mark": "K",
       "tone": "yellow",
-      "note": "블로그·SNS 연결",
-      "auth": "상담"
+      "note": "블로그·SNS 연결"
     },
     {
       "key": "blogger",
