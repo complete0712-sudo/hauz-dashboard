@@ -602,11 +602,12 @@ function kstFull(){
   const d = new Date();
   const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
   const y = parts.find(p=>p.type==='year').value, mo = parts.find(p=>p.type==='month').value, da = parts.find(p=>p.type==='day').value;
-  const wd = ['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)).getDay()];
-  const wdKo = ['일','월','화','수','목','금','토'][new Date(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)).getDay()];
+  const dayIdx = new Date(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)).getDay();
+  const wd = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'][dayIdx];
+  const wdKo = ['일','월','화','수','목','금','토'][dayIdx];
   return {
     date: `${mo}.${da} (${wdKo})`,
-    long: `${y}.${mo}.${da} ${wd}DAY · SEOUL`.replace('WEDDAY','WEDNESDAY'),
+    long: `${y}.${mo}.${da} ${wd} · SEOUL`,
     time: new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)
   };
 }
