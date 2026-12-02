@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:37:00+09:00",
+  "updatedAt": "2026-12-03T01:42:00+09:00",
   "brand": {
     "name": "하우즈",
     "line": "인테리어 · 리모델링",
@@ -136,7 +136,7 @@
     {
       "key": "blogger",
       "name": "구글 블로거",
-      "handle": "hauz-interior",
+      "handle": "하우즈 인테리어",
       "url": "https://hauz-interior.blogspot.com",
       "mark": "B",
       "tone": "orange",
@@ -146,7 +146,7 @@
     {
       "key": "youtube",
       "name": "유튜브",
-      "handle": "@hauz_interior",
+      "handle": "하우즈 인테리어",
       "url": "https://www.youtube.com/@hauz_interior",
       "mark": "▶",
       "tone": "red",
@@ -156,7 +156,7 @@
     {
       "key": "instagram",
       "name": "인스타그램",
-      "handle": "@hauz_interior",
+      "handle": "하우즈 인테리어",
       "url": "https://www.instagram.com/hauz_interior/",
       "mark": "IG",
       "tone": "pink",
@@ -166,7 +166,7 @@
     {
       "key": "pinterest",
       "name": "핀터레스트",
-      "handle": "hauz_interior",
+      "handle": "하우즈 인테리어",
       "url": "https://kr.pinterest.com/hauz_interior/",
       "mark": "P",
       "tone": "red",
@@ -176,7 +176,7 @@
     {
       "key": "clip",
       "name": "네이버 클립",
-      "handle": "@hauz_interior",
+      "handle": "하우즈 인테리어",
       "url": "https://clip.naver.com/@hauz_interior",
       "mark": "C",
       "tone": "green",
