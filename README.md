@@ -38,7 +38,24 @@ python3 _src/build.py
 ## 여는 방법
 
 - **파일로 열기** — `dashboard/index.html`을 더블클릭. `file://`에서도 그대로 동작합니다.
-- **웹에 올리기** — 이 폴더를 GitHub Pages, Netlify 등에 그대로 올리면 휴대폰에서 주소로 열 수 있습니다.
+- **웹에 올리기** — 이 폴더를 그대로 올리면 휴대폰에서 주소로 열 수 있습니다.
+
+### 현재 라이브
+
+| 주소 | 상태 |
+| --- | --- |
+| **https://hhauz-dashboard.vercel.app/** | 운영 (Vercel `hhauz-dashboard`, main 자동 배포) |
+| https://hauz-dashboard.netlify.app/ | 이전 배포. Netlify 크레딧 소진으로 프로덕션 배포 정지 — 사이트는 살아 있지만 옛 버전 |
+
+## 카톡·문자 공유 카드 (OG)
+
+`og-card.png`(1200×630)는 `_src/make-og-card.py`로 만듭니다.
+
+```bash
+python3 _src/make-og-card.py hhauz-dashboard.vercel.app
+```
+
+카드 문구·주소를 바꾸려면 스크립트의 텍스트와 인자만 고치면 됩니다. `index.html`의 `og:*`·`twitter:*` 메타는 라이브 주소(`hhauz-dashboard.vercel.app`)를 가리키며, 미리보기 봇만 `robots.txt`에서 허용하고 검색엔진은 계속 차단합니다.
 
 ## 홈 화면에 추가 (앱처럼)
 
