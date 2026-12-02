@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>하우즈 대시보드 · 김강민 대표</title>
-<meta name="description" content="하우즈(주) 인테리어 운영 대시보드 — 오늘의 루틴, 채널, 시공 도면, 적립 현황.">
+<meta name="description" content="하우즈(HHAUZ) 인테리어 운영 대시보드 — 오늘의 루틴, 채널 권한, 시공 도면, 적립 현황.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -195,6 +195,16 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
 .hl li{display:flex;align-items:baseline;gap:9px;font-size:11.5px}
 .hl-k{flex:none;width:64px;color:var(--bronze);font-weight:600;letter-spacing:.01em}
 .hl-v{color:var(--ink-2);line-height:1.45}
+.hl-k.review{color:var(--bronze)}
+.hl-k.auto{color:var(--sage)}
+
+/* ---------- auth badges ---------- */
+.auth{
+  font-size:9px;border-radius:5px;padding:2px 5px;font-weight:500;letter-spacing:.02em;
+  border:1px solid var(--line-2);background:#F7F2E8;color:var(--muted)
+}
+.auth.review{border-color:#E3D3B7;background:#FBF5EA;color:var(--bronze)}
+.auth.auto{border-color:#D8E2CF;background:#F2F6EE;color:var(--sage)}
 
 /* ---------- pipeline ---------- */
 .post{border-top:1px solid var(--line);padding:13px 0 4px}
@@ -204,6 +214,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
 .post-state{font-size:10px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#F2ECE0;color:var(--muted)}
 .post.is-today .post-state{background:#F1E7D6;color:var(--bronze)}
 .post.is-next .post-state{background:#EDF0E9;color:var(--sage)}
+.post.is-done .post-state{background:#EFF2EA;color:var(--sage)}
 .post h3{font-size:13.5px;font-weight:600;margin-top:7px;letter-spacing:-.01em;line-height:1.45}
 .post p{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.6}
 .post-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
@@ -264,6 +275,23 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
 .rd-grid li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--bronze-2)}
 .rd-content{background:#FAF6EE;border-radius:10px;padding:10px 12px;font-size:11.5px;color:var(--bronze);line-height:1.55}
 
+/* ---------- assets ---------- */
+.asset-grid{display:grid;gap:16px}
+@media (min-width:800px){.asset-grid{grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}}
+.assets{display:grid;gap:0}
+.asset{padding:10px 0;border-bottom:1px dashed rgba(225,215,199,.8)}
+.asset:first-child{padding-top:0}
+.asset:last-child{border-bottom:0}
+.asset-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.asset-top b{font-size:12.5px;font-weight:600;letter-spacing:-.005em}
+.asset-top span{font-size:11px;color:var(--bronze);font-weight:600;white-space:nowrap}
+.asset p{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55}
+.ds-box{background:#FAF6EE;border:1px solid var(--line);border-radius:14px;padding:14px}
+.ds-box h4{font-size:9.5px;letter-spacing:.2em;color:var(--muted-2);font-weight:600;text-transform:uppercase}
+.ds-list{display:grid;gap:7px;margin-top:10px}
+.ds-list li{font-size:11.5px;color:var(--ink-2);line-height:1.5;padding-left:13px;position:relative}
+.ds-list li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--bronze-2)}
+
 /* ---------- life ---------- */
 .life-grid{display:grid;gap:14px}
 .pay{border:1px solid var(--line);border-radius:14px;padding:14px;background:linear-gradient(160deg,#FBF7EF,#FFFDFA)}
@@ -313,11 +341,11 @@ footer b{color:var(--muted);font-weight:500}
           <path d="M6 31h28"/>
         </svg>
       </span>
-      <span class="brand-text"><b>하우즈</b><i>HAUZ INTERIOR</i></span>
+      <span class="brand-text"><b>하우즈</b><i>HHAUZ INTERIOR</i></span>
     </a>
     <div class="clock">
       <button class="install" id="installBtn" type="button">앱으로 설치</button>
-      <span id="todayLabel">12.02 수</span><span class="sep">·</span><b id="clock">00:18</b>
+      <span id="todayLabel">12.03 목</span><span class="sep">·</span><b id="clock">01:12</b>
     </div>
   </div>
 </header>
@@ -325,13 +353,13 @@ footer b{color:var(--muted);font-weight:500}
 <main class="wrap" id="top">
 
   <section class="hero">
-    <p class="eyebrow" id="heroDate">2026. 12. 02 WEDNESDAY · SEOUL</p>
+    <p class="eyebrow" id="heroDate">2026. 12. 03 THURSDAY · SEOUL</p>
     <h1 id="heroTitle">오늘의 하우즈<span class="dot">.</span></h1>
     <p class="lede" id="heroLede"></p>
     <div class="stats">
       <div class="stat"><b id="statDone">0 / 8</b><span id="statDoneLabel">오늘 루틴 완료</span></div>
       <div class="stat"><b id="statNext">02:00</b><span id="statNextLabel">다음 자동 실행</span></div>
-      <div class="stat"><b id="statPay">1,733원</b><span>네이버페이 잔액</span></div>
+      <div class="stat"><b id="statPay">1,853원</b><span>네이버페이 잔액</span></div>
     </div>
   </section>
 
@@ -344,8 +372,8 @@ footer b{color:var(--muted);font-weight:500}
           <h2>자동 루틴 타임라인</h2>
         </div>
         <div class="seg" role="tablist" aria-label="날짜 선택">
-          <button type="button" role="tab" id="tabToday" aria-selected="true">오늘 12/2</button>
-          <button type="button" role="tab" id="tabTomorrow" aria-selected="false">내일 12/3</button>
+          <button type="button" role="tab" id="tabToday" aria-selected="true">오늘</button>
+          <button type="button" role="tab" id="tabTomorrow" aria-selected="false">내일</button>
         </div>
       </div>
       <ol class="timeline" id="timeline"></ol>
@@ -364,6 +392,10 @@ footer b{color:var(--muted);font-weight:500}
         <span class="count">8개</span>
       </div>
       <div class="ch-list" id="chList"></div>
+      <div class="hl">
+        <p class="kicker">업로드 권한</p>
+        <ul id="permList"></ul>
+      </div>
       <div class="hl">
         <p class="kicker">오늘의 핵심</p>
         <ul id="hlList"></ul>
@@ -520,10 +552,27 @@ footer b{color:var(--muted);font-weight:500}
       </div>
     </section>
 
+    <section class="card span-2" id="assets">
+      <div class="card-head">
+        <div>
+          <p class="kicker">06 — Assets</p>
+          <h2>준비 완료 자산 · 브랜드 기준</h2>
+        </div>
+        <span class="count" id="assetCount">4건</span>
+      </div>
+      <div class="asset-grid">
+        <div class="assets" id="assetRows"></div>
+        <div class="ds-box">
+          <h4>인스타 브랜드 디자인 시스템</h4>
+          <ul class="ds-list" id="dsList"></ul>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <footer>
-    <b>하우즈(주)</b> · 김강민 대표 · 데이터 갱신 <span id="updated">2026-12-02 00:18</span><br>
+    <b>하우즈(주)</b> · 김강민 대표 · 데이터 갱신 <span id="updated">2026-12-03 01:12</span><br>
     이 화면의 내용은 <b>data.json</b> 하나로 관리됩니다. 홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.
     <span id="iosHint"></span>
   </footer>
@@ -537,7 +586,7 @@ footer b{color:var(--muted);font-weight:500}
 </nav>
 
 <script>
-const DATA = {"updatedAt": "2026-12-02T08:18:00+09:00", "brand": {"name": "하우즈", "latin": "HAUZ", "line": "인테리어 · 리모델링", "alias": "리버민"}, "owner": {"name": "김강민", "role": "대표"}, "todayNote": "34평 구축 2Bay 창호 포함 6,600만 원 시공기 발행일", "routines": [{"time": "02:00", "title": "야간 타겟 단지 · 트렌드 · 퀴즈 스캔", "desc": "하남·강동·구리·성남·위례·남양주 신규 단지 2곳, 자재 트렌드, 상품권 퀴즈", "tag": "리서치"}, {"time": "08:10", "title": "네이버페이 출석 · 적립", "desc": "혜택 페이지 출석체크와 무료 클릭 적립", "tag": "적립"}, {"time": "08:30", "title": "블로그 제목 사전 보고", "desc": "오늘 발행할 제목과 타겟 키워드 확정", "tag": "콘텐츠"}, {"time": "09:00", "title": "네이버 · 구글 블로거 동시 발행", "desc": "SEO 원고·이미지 작성 후 네이버 전체공개, 구글 블로거 재가공", "tag": "콘텐츠"}, {"time": "10:00", "title": "SNS 업로드 & 노출 성과 리포트", "desc": "유튜브 쇼츠 · 네이버 클립 · 핀터레스트 · 인스타 업로드 후 조회·유입 정리", "tag": "SNS"}, {"time": "14:30", "title": "지식iN · 하남맘 모여라 소통", "desc": "지식iN 2건 답변과 지역 카페 정보성 댓글", "tag": "소통"}, {"time": "16:00", "title": "내일 포스팅 사전 공유", "desc": "가제목 · 키워드 · 사진 · 연계 업로드 계획 공유", "tag": "콘텐츠"}, {"time": "17:00", "title": "블로그 품질검사", "desc": "검색 노출 · 저품질 점검, 방문자·조회 리포트", "tag": "점검"}, {"time": "매시간", "title": "네이버 폼 견적 신청 감시", "desc": "1시간 간격 확인, 새 신청이 들어오면 바로 알람", "tag": "영업", "hourly": true}], "tomorrowExtra": {"time": "18:30", "title": "인스타 캐러셀 시간차 업로드", "desc": "24평 4,400만 원 캐러셀 피드 (블로그·쇼츠와 시간차)", "tag": "SNS"}, "channels": [{"key": "naver", "name": "네이버 블로그", "handle": "fdsa1244", "url": "https://blog.naver.com/fdsa1244", "mark": "N", "tone": "green", "note": "매일 09:00 발행"}, {"key": "form", "name": "견적 신청 폼", "handle": "4BREtk7CObd", "url": "https://form.naver.com/result/4BREtk7CObd", "mark": "폼", "tone": "bronze", "note": "매시간 확인"}, {"key": "kakao", "name": "카톡 오픈채팅", "handle": "1:1 상담", "url": "https://open.kakao.com/o/sNlpmxti", "mark": "K", "tone": "yellow", "note": "블로그·SNS 연결"}, {"key": "blogger", "name": "구글 블로거", "handle": "hauz-interior", "url": "https://hauz-interior.blogspot.com", "mark": "B", "tone": "orange", "note": "네이버 글 재가공"}, {"key": "youtube", "name": "유튜브", "handle": "@hauz_interior", "url": "https://www.youtube.com/@hauz_interior", "mark": "▶", "tone": "red", "note": "쇼츠 1일 1편"}, {"key": "instagram", "name": "인스타그램", "handle": "@hauz_interior", "url": "https://www.instagram.com/hauz_interior/", "mark": "IG", "tone": "pink", "note": "릴스 매일 · 캐러셀"}, {"key": "pinterest", "name": "핀터레스트", "handle": "hauz_interior", "url": "https://kr.pinterest.com/hauz_interior/", "mark": "P", "tone": "red", "note": "블로그 이미지 유입"}, {"key": "clip", "name": "네이버 클립", "handle": "@hauz_interior", "url": "https://clip.naver.com/@hauz_interior", "mark": "C", "tone": "green", "note": "쇼츠 동시 업로드"}], "pipeline": [{"label": "12/2 (수)", "date": "2026-12-02", "title": "34평 구축 2Bay 창호 포함 6,600만 원", "meta": "KCC 로이유리 · 한솔SB 마루 · 시공성 중심 타일 · 맞춤 필름 · 인도어·싱크대 색감 밸런스", "status": "오늘 발행", "state": "today", "links": ["네이버 블로그", "구글 블로거"]}, {"label": "12/3 (목)", "date": "2026-12-03", "title": "24평 구축 창호 포함 4,400만 원", "meta": "블로그 발행 + 18:30 인스타 시간차 캐러셀 + 29초 피아노 쇼츠", "status": "준비 중", "state": "next", "links": ["블로그", "인스타", "쇼츠"]}, {"label": "대기 소재", "date": null, "title": "하이엔드 3컷 · 펜스케치 3안 릴스", "meta": "highend-3cut-shorts.mp4 · ai-sketch-redesign-reel.mp4 업로드 대기", "status": "대기", "state": "hold", "links": ["유튜브", "클립", "인스타"]}], "life": {"pay": {"balance": 1853, "today": 120, "expiring": 0, "note": "12/2 클릭 8건 적립"}, "quizzes": [{"name": "쌀력고사", "result": "100 / 100", "note": "12/17 발표"}, {"name": "에너지재단", "result": "응모 완료", "note": "발표 대기"}], "kakao": [{"name": "컴포즈커피", "value": "12,300원", "note": "~2027.10"}, {"name": "환불 적립금", "value": "12,150원", "note": "자동 차감"}, {"name": "쇼핑포인트", "value": "4,050P", "note": "현금처럼 사용"}]}, "room": [{"key": "kitchen", "no": "01", "name": "주방 아일랜드", "sub": "주방가구 · 상판", "process": "목공 → 상판 실측 → 가구 설치", "specs": ["우드 × 화이트 아일랜드 2,400mm", "무광 인조대리석 상판 20T", "오크 원목 도어 + 히든 손잡이"], "content": "12/2 34평 포스팅 본문 수록 · 인스타 디테일 컷 예정"}, {"key": "ceiling", "no": "02", "name": "우물천장 · 실링팬", "sub": "목공 · 조명", "process": "목공 → 전기 배선 → 실링팬 설치", "specs": ["우물천장 4면 간접조명 2,700K", "실링팬 1,320mm · 리모컨", "천장고 2,700 → 2,950"], "content": "12/2 포스팅 천장·조명 파트"}, {"key": "artwall", "no": "03", "name": "월넛 아트월 & TV", "sub": "목공 · 무늬목", "process": "목공 → 무늬목 시공 → 간접등 배선", "specs": ["월넛 무늬목 세로 슬랫 55mm", "간접 LED 2,700K", "플로팅 콘솔 1,800mm"], "content": "12/3 24평 사례 사진"}, {"key": "sofa", "no": "04", "name": "거실 소파", "sub": "가구 · 러그", "process": "가구 발주 → 바닥 보양 → 설치", "specs": ["패브릭 3인 소파 · 아이보리", "월넛 플린스 · 카펫 2,400×3,000"], "content": "12/2 현장 촬영 컷"}, {"key": "glassdoor", "no": "05", "name": "통유리 중문", "sub": "중문 · 유리", "process": "철거 → 레일 매립 → 유리 시공", "specs": ["8mm 강화유리 2짝 슬라이딩", "블랙 스틸 프레임 30mm", "하부 레일 매립"], "content": "냉기·소음 차단 포인트 글 소재"}, {"key": "bath", "no": "06", "name": "욕실", "sub": "플루트 유리 · 스톤", "process": "방수 → 타일 → 도기·수전", "specs": ["플루트 강화유리 샤워부스 8mm", "스톤 세면대 + 원형 거울", "브러시드 골드 수전"], "content": "12/3 24평 캐러셀 7번째 컷"}, {"key": "homebar", "no": "07", "name": "홈바", "sub": "맞춤가구 · 조명", "process": "목공 → 상판 → 조명", "specs": ["월넛 콘솔 1,200mm", "스톤 상판 · 간접 LED", "글라스 선반 2단"], "content": "주방 확장 아이디어 소재"}]};
+const DATA = {"updatedAt": "2026-12-03T01:12:00+09:00", "brand": {"name": "하우즈", "latin": "HHAUZ", "line": "인테리어 · 리모델링", "alias": "하우즈 리버민"}, "owner": {"name": "김강민", "role": "대표"}, "todayNote": "오늘은 09:00 하남 미사 블로그 임시저장과 10:00 24평 4,400만 원 인스타 캐러셀, 대표 검수 2건", "tomorrowNote": "내일도 09:00 블로그 임시저장 · 10:00 인스타 전달 — 주제는 오늘 16:00 사진·현장 주소 확인 후 확정", "tomorrowFoot": "블로그 09:00 임시저장 · 인스타 10:00 전달", "routines": [{"time": "02:00", "title": "야간 타겟 단지 · 트렌드 · 퀴즈 스캔", "desc": "하남·강동·구리·성남·위례·남양주 신규 단지 2곳, 자재 트렌드, 상품권 퀴즈", "tag": "리서치", "auth": "자동"}, {"time": "08:10", "title": "네이버페이 출석 · 적립", "desc": "혜택 페이지 출석체크와 무료 클릭 적립", "tag": "적립", "auth": "자동"}, {"time": "08:30", "title": "블로그 제목 사전 보고", "desc": "오늘 임시저장할 제목과 타겟 키워드 확정", "tag": "콘텐츠"}, {"time": "09:00", "title": "네이버 블로그 임시저장 · 검수 요청", "desc": "12/3 「하남 미사 아파트 인테리어, 전체 리모델링 전 꼭 알아야 할 공사 범위와 비용」 · 대표 검수 후 직접 업로드, 구글 블로거는 재가공해 자동 발행", "tag": "콘텐츠", "auth": "검수"}, {"time": "10:00", "title": "인스타그램 캐러셀 전달 · 검수", "desc": "12/3 24평 창호 포함 4,400만 원 · 4:5 1080×1350 브랜드 시스템, 금액 표기 없이 · 대표가 직접 업로드", "tag": "SNS", "auth": "검수"}, {"time": "10:00", "title": "유튜브 쇼츠 · 네이버 클립 · 핀터레스트", "desc": "24평 29초 하이엔드 쇼츠 업로드 + 핀 1~2장 자동 발행, 발행 URL·시각 보고", "tag": "SNS", "auth": "자동"}, {"time": "14:30", "title": "지식iN · 하남맘 모여라 소통", "desc": "지식iN 2건 순수 정보성 답변과 지역 카페 댓글", "tag": "소통", "auth": "자동"}, {"time": "16:00", "title": "내일 포스팅 사전 공유 · 사진 요청", "desc": "가제목·키워드·계획 공유, 사진 주시면 현장 주소(단지명)를 함께 확인", "tag": "콘텐츠"}, {"time": "17:00", "title": "블로그 품질검사", "desc": "검색 노출 · 저품질 점검, 방문자·조회 리포트", "tag": "점검"}, {"time": "매시간", "title": "네이버 폼 견적 신청 감시", "desc": "1시간 간격 확인, 새 신청이 들어오면 바로 알람", "tag": "영업", "hourly": true}], "highlights": [{"k": "오늘 09:00", "v": "하남 미사 블로그 임시저장 → 대표 검수"}, {"k": "오늘 10:00", "v": "24평 4,400만 원 인스타 캐러셀 전달"}, {"k": "권한", "v": "블로그·인스타는 대표 업로드, 나머지 6채널 자동"}, {"k": "매시간", "v": "견적 폼 새 신청 알람 대기"}], "permissions": [{"k": "대표 검수", "v": "네이버 블로그 · 인스타그램 — 제작·검수 후 대표가 직접 업로드", "tone": "review"}, {"k": "자동 발행", "v": "구글 블로거 · 유튜브 쇼츠 · 네이버 클립 · 핀터레스트 · 지식iN · 하남맘 카페", "tone": "auto"}], "channels": [{"key": "naver", "name": "네이버 블로그", "handle": "하우즈 리버민", "url": "https://blog.naver.com/fdsa1244", "mark": "N", "tone": "green", "note": "09:00 임시저장", "auth": "검수"}, {"key": "form", "name": "견적 신청 폼", "handle": "4BREtk7CObd", "url": "https://form.naver.com/result/4BREtk7CObd", "mark": "폼", "tone": "bronze", "note": "매시간 확인", "auth": "알람"}, {"key": "kakao", "name": "카톡 오픈채팅", "handle": "1:1 상담", "url": "https://open.kakao.com/o/sNlpmxti", "mark": "K", "tone": "yellow", "note": "블로그·SNS 연결", "auth": "상담"}, {"key": "blogger", "name": "구글 블로거", "handle": "hauz-interior", "url": "https://hauz-interior.blogspot.com", "mark": "B", "tone": "orange", "note": "재가공 자동 발행", "auth": "자동"}, {"key": "youtube", "name": "유튜브", "handle": "@hauz_interior", "url": "https://www.youtube.com/@hauz_interior", "mark": "▶", "tone": "red", "note": "쇼츠 1일 1편", "auth": "자동"}, {"key": "instagram", "name": "인스타그램", "handle": "@hauz_interior", "url": "https://www.instagram.com/hauz_interior/", "mark": "IG", "tone": "pink", "note": "10:00 전달 · 검수", "auth": "검수"}, {"key": "pinterest", "name": "핀터레스트", "handle": "hauz_interior", "url": "https://kr.pinterest.com/hauz_interior/", "mark": "P", "tone": "red", "note": "핀 1~2장 자동", "auth": "자동"}, {"key": "clip", "name": "네이버 클립", "handle": "@hauz_interior", "url": "https://clip.naver.com/@hauz_interior", "mark": "C", "tone": "green", "note": "쇼츠 동시 자동", "auth": "자동"}], "pipeline": [{"label": "12/2 (수)", "date": "2026-12-02", "title": "34평 구축 2Bay · 창호 포함 6,600만 원", "meta": "12/2 19시경 네이버 발행 · 구글 블로거 재가공 발행 · KCC 로이유리 · 한솔SB 마루 · 인도어·싱크대 색감 밸런스", "status": "발행 완료", "state": "done", "links": ["네이버 블로그", "구글 블로거"]}, {"label": "12/3 (목) 09:00", "date": "2026-12-03", "title": "하남 미사 아파트 인테리어, 전체 리모델링 전 꼭 알아야 할 공사 범위와 비용", "meta": "지역 + 메인 키워드 + 비용 정보 혼합 · 임시저장 후 대표 검수·업로드 · 순수 정보성, 하단 견적 신청 링크", "status": "검수 대기", "state": "today", "links": ["네이버 블로그", "구글 블로거"]}, {"label": "12/3 (목) 10:00", "date": "2026-12-03", "title": "24평 구축 · 창호 포함 4,400만 원 캐러셀", "meta": "4:5 1080×1350 브랜드 시스템 · 8장 · 금액 표기 없이 전달 → 대표 업로드 / 29초 하이엔드 쇼츠는 유튜브·클립 자동", "status": "전달 예정", "state": "today", "links": ["인스타그램", "유튜브·클립"]}, {"label": "대기 릴스", "date": null, "title": "펜스케치 구조 3안 4편 (현관 · 주방 · 복도 · 드레스룸)", "meta": "1080×1920 완성본 · 12/4부터 1일 1편 인스타 전달", "status": "대기", "state": "hold", "links": ["인스타그램"]}, {"label": "다음 블로그", "date": null, "title": "하남 24평 구축 4,400만 원 시공기", "meta": "12/4 이후 배정 · 제목은 금액 제외, 본문·썸네일·태그에 4,400만 원 반영", "status": "대기", "state": "hold", "links": ["네이버 블로그", "구글 블로거"]}], "assets": [{"k": "상단 고정 캐러셀", "v": "3편 · 22장", "note": "브랜드 소개 / 아파트 전체 인테리어 / 주방·맞춤가구 · 검수 대기"}, {"k": "하이라이트 커버", "v": "5종", "note": "시공 사례 · 주방·가구 · 시공 과정 · 자재·디테일 · 견적 상담"}, {"k": "블로그 관리 DB", "v": "10시트", "note": "hauz-blog-master-db.xlsx · 5대 지역 53단지 · 키워드 66개"}, {"k": "예약", "v": "12/15", "note": "인스타 프로필 이름 → HHAUZ | 하남·수도권 인테리어 (변경 제한 해제)"}], "designSystem": ["크림·아이보리 바탕 + 다크브라운/블랙 리듬", "한글 명조체 · 영문 소문자 넓은 자간", "4:5 1080×1350 · 개별 슬라이드 원본", "피드 이미지 금액 표기 없이 · 실제 시공 사진만"], "life": {"pay": {"balance": 1853, "today": 120, "expiring": 0, "note": "12/2 클릭 8건 적립"}, "quizzes": [{"name": "쌀력고사", "result": "100 / 100", "note": "12/17 발표"}, {"name": "에너지재단", "result": "응모 완료", "note": "발표 대기"}], "kakao": [{"name": "컴포즈커피", "value": "12,300원", "note": "~2027.10"}, {"name": "환불 적립금", "value": "12,150원", "note": "자동 차감"}, {"name": "쇼핑포인트", "value": "4,050P", "note": "현금처럼 사용"}]}, "room": [{"key": "kitchen", "no": "01", "name": "주방 아일랜드", "sub": "주방가구 · 상판", "process": "목공 → 상판 실측 → 가구 설치", "specs": ["우드 × 화이트 아일랜드 2,400mm", "무광 인조대리석 상판 20T", "오크 원목 도어 + 히든 손잡이"], "content": "12/2 34평 포스팅 본문 수록 · 인스타 디테일 컷 예정"}, {"key": "ceiling", "no": "02", "name": "우물천장 · 실링팬", "sub": "목공 · 조명", "process": "목공 → 전기 배선 → 실링팬 설치", "specs": ["우물천장 4면 간접조명 2,700K", "실링팬 1,320mm · 리모컨", "천장고 2,700 → 2,950"], "content": "12/2 포스팅 천장·조명 파트"}, {"key": "artwall", "no": "03", "name": "월넛 아트월 & TV", "sub": "목공 · 무늬목", "process": "목공 → 무늬목 시공 → 간접등 배선", "specs": ["월넛 무늬목 세로 슬랫 55mm", "간접 LED 2,700K", "플로팅 콘솔 1,800mm"], "content": "12/3 24평 캐러셀 사진"}, {"key": "sofa", "no": "04", "name": "거실 소파", "sub": "가구 · 러그", "process": "가구 발주 → 바닥 보양 → 설치", "specs": ["패브릭 3인 소파 · 아이보리", "월넛 플린스 · 카펫 2,400×3,000"], "content": "12/2 현장 촬영 컷"}, {"key": "glassdoor", "no": "05", "name": "통유리 중문", "sub": "중문 · 유리", "process": "철거 → 레일 매립 → 유리 시공", "specs": ["8mm 강화유리 2짝 슬라이딩", "블랙 스틸 프레임 30mm", "하부 레일 매립"], "content": "12/3 24평 캐러셀 · 냉기·소음 차단 포인트 소재"}, {"key": "bath", "no": "06", "name": "욕실", "sub": "플루트 유리 · 스톤", "process": "방수 → 타일 → 도기·수전", "specs": ["플루트 강화유리 샤워부스 8mm", "스톤 세면대 + 원형 거울", "브러시드 골드 수전"], "content": "12/3 24평 캐러셀 7번째 컷"}, {"key": "homebar", "no": "07", "name": "홈바", "sub": "맞춤가구 · 조명", "process": "목공 → 상판 → 조명", "specs": ["월넛 콘솔 1,200mm", "스톤 상판 · 간접 LED", "글라스 선반 2단"], "content": "주방 확장 아이디어 소재"}]};
 
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
@@ -579,7 +628,7 @@ function routineState(r, idx, nextIdx, nowMin){
 function renderTimeline(){
   const now = kstNow();
   let list = DATA.routines.slice();
-  if (viewDay === 'tomorrow') {
+  if (viewDay === 'tomorrow' && DATA.tomorrowExtra) {
     list.push({...DATA.tomorrowExtra, isExtra:true});
     list.sort((a,b)=>{
       const t = x => x.hourly ? 9999 : (+x.time.split(':')[0]*60 + +x.time.split(':')[1]);
@@ -596,7 +645,7 @@ function renderTimeline(){
       <div class="tl-time">${r.time}</div>
       <div class="tl-rail"><span class="tl-dot"></span></div>
       <div class="tl-body">
-        <div class="tl-title"><span>${r.title}</span><span class="tag">${r.tag}</span></div>
+        <div class="tl-title"><span>${r.title}</span><span class="tag">${r.tag}</span>${r.auth?`<span class="auth ${r.auth==='검수'?'review':'auto'}">${r.auth}</span>`:''}</div>
         <p class="tl-desc">${r.desc}</p>
       </div>
       <span class="tl-state">${st.label}</span>
@@ -613,7 +662,7 @@ function renderTimeline(){
     ? (soon ? `<span class="next-note">지금 · ${soon.title}</span>`
             : next ? `<span class="next-note">다음 · ${next.time} ${next.title}</span>`
                    : `<b>오늘 루틴 완료</b> · 내일 09:00 발행 준비`)
-    : `<b>내일 12/3</b> · 24평 4,400만 원 발행 + 18:30 캐러셀`;
+    : `<b>내일</b> · ${DATA.tomorrowFoot || '오늘과 같은 루틴'}`;
 
   $('#statDone').textContent = viewDay==='today' ? `${done} / ${total}` : `0 / ${total}`;
   $('#statDoneLabel').textContent = viewDay==='today' ? '오늘 루틴 완료' : '내일 루틴 (예정)';
@@ -629,10 +678,11 @@ function renderTimeline(){
     $('#heroDate').textContent = kstFull().long;
   }
   const nextT = next ? next.time : (soon ? '진행 중' : '—');
-  $('#statNext').textContent = viewDay==='today' ? nextT : '09:00';
+  const firstT = list.filter(r=>!r.hourly).length ? list.filter(r=>!r.hourly)[0].time : '—';
+  $('#statNext').textContent = viewDay==='today' ? nextT : firstT;
   $('#heroLede').innerHTML = viewDay==='today'
     ? `<b>${DATA.todayNote}</b>. ${next ? `다음 자동 실행은 <b>${next.time} ${next.title}</b>입니다.` : '오늘 루틴이 모두 끝났습니다.'}`
-    : `내일은 <b>24평 구축 창호 포함 4,400만 원</b> 시공기를 발행하고, 18:30에 인스타 캐러셀을 시간차로 올립니다.`;
+    : (DATA.tomorrowNote || '내일 발행 소재는 오늘 16:00에 확정됩니다.');
 }
 
 $$('.seg button').forEach(btn=>{
@@ -648,9 +698,15 @@ function renderChannels(){
   $('#chList').innerHTML = DATA.channels.map(c=>`
     <a class="ch" href="${c.url}" target="_blank" rel="noopener">
       <span class="ch-mark t-${c.tone}" aria-hidden="true">${c.mark}</span>
-      <span class="ch-txt"><b>${c.name}</b><i>${c.handle}</i></span>
+      <span class="ch-txt"><b>${c.name}</b><i>${c.handle}${c.auth ? ` · ${c.auth}` : ''}</i></span>
       <span class="ch-go" aria-hidden="true">↗</span>
     </a>`).join('');
+}
+
+function renderPermissions(){
+  if(!DATA.permissions) return;
+  $('#permList').innerHTML = DATA.permissions.map(p=>`
+    <li><span class="hl-k ${p.tone||''}">${p.k}</span><span class="hl-v">${p.v}</span></li>`).join('');
 }
 
 /* ---------------- pipeline ---------------- */
@@ -678,10 +734,20 @@ function renderLife(){
 }
 
 function renderHighlights(){
-  $('#hlList').innerHTML = `
-    <li><span class="hl-k">오늘 09:00</span><span class="hl-v">34평 구축 6,600만 원 발행</span></li>
-    <li><span class="hl-k">내일 18:30</span><span class="hl-v">24평 4,400만 원 인스타 캐러셀</span></li>
-    <li><span class="hl-k">매시간</span><span class="hl-v">견적 폼 새 신청 알람 대기</span></li>`;
+  $('#hlList').innerHTML = (DATA.highlights || []).map(h=>
+    `<li><span class="hl-k">${h.k}</span><span class="hl-v">${h.v}</span></li>`).join('');
+}
+
+/* ---------------- assets ---------------- */
+function renderAssets(){
+  if(!DATA.assets) return;
+  $('#assetRows').innerHTML = DATA.assets.map(a=>`
+    <div class="asset">
+      <div class="asset-top"><b>${a.k}</b><span>${a.v}</span></div>
+      <p>${a.note}</p>
+    </div>`).join('');
+  $('#assetCount').textContent = `${DATA.assets.length}건`;
+  if(DATA.designSystem) $('#dsList').innerHTML = DATA.designSystem.map(d=>`<li>${d}</li>`).join('');
 }
 
 /* ---------------- room ---------------- */
@@ -725,12 +791,19 @@ function wireRoom(){
 }
 
 /* ---------------- clock ---------------- */
+function md(offset){
+  const d = new Date(Date.now() + offset*86400000);
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'}).formatToParts(d);
+  return `${+p.find(x=>x.type==='month').value}/${+p.find(x=>x.type==='day').value}`;
+}
 function tick(){
   const f = kstFull();
   $('#clock').textContent = f.time;
   $('#todayLabel').textContent = f.date;
-  $('#heroDate').textContent = f.long;
+  if(viewDay !== 'tomorrow') $('#heroDate').textContent = f.long;
   $('#updated').textContent = f.date + ' ' + f.time;
+  $('#tabToday').textContent = '오늘 ' + md(0);
+  $('#tabTomorrow').textContent = '내일 ' + md(1);
 }
 tick();
 setInterval(tick, 20000);
@@ -738,9 +811,11 @@ setInterval(renderTimeline, 60000);
 
 /* ---------------- boot ---------------- */
 renderChannels();
+renderPermissions();
 renderHighlights();
 renderPipeline();
 renderLife();
+renderAssets();
 renderChips();
 wireRoom();
 renderTimeline();
@@ -751,7 +826,7 @@ if (location.protocol !== 'file:') fetch('data.json', {cache:'no-store'})
   .then(d => {
     if(!d) return;
     Object.assign(DATA, d);
-    renderChannels(); renderHighlights(); renderPipeline(); renderLife(); renderChips(); wireRoom(); renderTimeline(); selectRoom('kitchen');
+    renderChannels(); renderPermissions(); renderHighlights(); renderPipeline(); renderLife(); renderAssets(); renderChips(); wireRoom(); renderTimeline(); selectRoom('kitchen');
     if(d.updatedAt) $('#updated').textContent = d.updatedAt.replace('T',' ').slice(0,16);
   })
   .catch(()=>{});
