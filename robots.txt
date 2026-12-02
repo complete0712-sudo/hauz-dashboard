@@ -1,2 +1,21 @@
 User-agent: *
 Disallow: /
+
+# 링크 미리보기(카톡·문자·SNS) 봇만 허용 — 검색엔진 색인은 계속 차단
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
