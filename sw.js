@@ -1,5 +1,5 @@
 /* 하우즈 대시보드 — offline shell */
-const CACHE = 'hauz-dashboard-v4';
+const CACHE = 'hauz-dashboard-v5';
 const SHELL = [
   './',
   './index.html',
@@ -28,21 +28,21 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // data.json: fresh when online, cached when offline
-  if (url.pathname.endsWith('/data.json')) {
+  // HTML & data.json: network first (always fresh when online, cached fallback offline)
+  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/data.json')) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }
 
-  // app shell: cache first
+  // static icons/manifest: cache first
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       const copy = res.clone();
