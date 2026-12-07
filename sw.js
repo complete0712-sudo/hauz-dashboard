@@ -1,5 +1,5 @@
-/* 하우즈 대시보드 — offline shell */
-const CACHE = 'hauz-dashboard-v14';
+/* 오하우 대시보드 — offline shell */
+const CACHE = 'hauz-dashboard-v15';
 const SHELL = [
   './',
   './index.html',

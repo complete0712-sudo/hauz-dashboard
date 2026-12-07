@@ -1,9 +1,9 @@
 {
   "updatedAt": "2026-12-07T08:22:00+09:00",
   "brand": {
-    "name": "하우즈",
-    "line": "인테리어 · 리모델링",
-    "alias": "하우즈 리버민"
+    "name": "오하우",
+    "line": "인테리어 · 홈스타일링",
+    "alias": "오하우 리버민"
   },
   "owner": {
     "name": "김강민",
@@ -108,7 +108,7 @@
     {
       "key": "naver",
       "name": "네이버 블로그",
-      "handle": "하우즈 리버민",
+      "handle": "오하우 리버민",
       "url": "https://blog.naver.com/fdsa1244",
       "mark": "N",
       "tone": "green",
@@ -136,7 +136,7 @@
     {
       "key": "blogger",
       "name": "구글 블로거",
-      "handle": "하우즈 인테리어",
+      "handle": "오하우 인테리어",
       "url": "https://hhauz-interior.blogspot.com",
       "mark": "B",
       "tone": "orange",
@@ -146,7 +146,7 @@
     {
       "key": "youtube",
       "name": "유튜브",
-      "handle": "하우즈 인테리어",
+      "handle": "오하우 인테리어",
       "url": "https://www.youtube.com/@hhauz_interior",
       "mark": "▶",
       "tone": "red",
@@ -156,7 +156,7 @@
     {
       "key": "instagram",
       "name": "인스타그램",
-      "handle": "하우즈 인테리어",
+      "handle": "오하우 인테리어",
       "url": "https://www.instagram.com/hauz_interior/",
       "mark": "IG",
       "tone": "pink",
@@ -166,7 +166,7 @@
     {
       "key": "pinterest",
       "name": "핀터레스트",
-      "handle": "하우즈 인테리어",
+      "handle": "오하우 인테리어",
       "url": "https://kr.pinterest.com/hhauz_interior/",
       "mark": "P",
       "tone": "red",
@@ -176,7 +176,7 @@
     {
       "key": "clip",
       "name": "네이버 클립",
-      "handle": "하우즈 인테리어",
+      "handle": "오하우 인테리어",
       "url": "https://clip.naver.com/@hhauz_interior",
       "mark": "C",
       "tone": "green",
@@ -251,7 +251,7 @@
     {
       "k": "예약",
       "v": "12/15",
-      "note": "인스타 프로필 이름 → 하우즈 | 하남·수도권 인테리어 (변경 제한 해제)"
+      "note": "인스타 프로필 이름 → 오하우 | 하남·수도권 인테리어 (변경 제한 해제)"
     }
   ],
   "designSystem": [

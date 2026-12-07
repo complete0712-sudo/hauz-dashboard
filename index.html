@@ -2,30 +2,30 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>하우즈 대시보드 · 김강민 팀장</title>
-<meta name="description" content="하우즈 인테리어 운영 대시보드 — 오늘의 루틴, 채널 권한, 포스팅 파이프라인, 준비 자산.">
+<title>오하우 대시보드 · 김강민 팀장</title>
+<meta name="description" content="오하우(OHAU!) 인테리어 · 홈스타일링 운영 대시보드 — 오늘의 루틴, 채널 권한, 포스팅 파이프라인, 준비 자산.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="하우즈">
+<meta name="apple-mobile-web-app-title" content="오하우">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="하우즈">
-<meta property="og:title" content="하우즈 통합 대시보드">
+<meta property="og:site_name" content="오하우">
+<meta property="og:title" content="오하우 통합 대시보드">
 <meta property="og:description" content="일일 루틴 · 운영 채널 · 포스팅 파이프라인 현황">
 <meta property="og:url" content="https://hhauz-dashboard.vercel.app/">
 <meta property="og:image" content="https://hhauz-dashboard.vercel.app/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="하우즈 통합 대시보드">
+<meta property="og:image:alt" content="오하우 통합 대시보드">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="하우즈 통합 대시보드">
+<meta name="twitter:title" content="오하우 통합 대시보드">
 <meta name="twitter:description" content="일일 루틴 · 운영 채널 · 포스팅 파이프라인 현황">
 <meta name="twitter:image" content="https://hhauz-dashboard.vercel.app/og-card.png">
 <style>
@@ -252,6 +252,7 @@ h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
 /* ---------- footer + tabbar ---------- */
 footer{padding:30px 0 40px;font-size:10.5px;color:var(--muted-2);line-height:1.7}
 footer b{color:var(--muted);font-weight:500}
+footer .foot-tag{color:var(--bronze);letter-spacing:.04em}
 .tabbar{display:none}
 @media (max-width:759px){
   .tabbar{
@@ -273,14 +274,14 @@ footer b{color:var(--muted);font-weight:500}
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="하우즈 대시보드 처음으로">
+    <a class="brand" href="#top" aria-label="오하우 대시보드 처음으로">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M12 31V17.5a8 8 0 0 1 16 0V31"/>
           <path d="M6 31h28"/>
         </svg>
       </span>
-      <span class="brand-text"><b>하우즈</b><i>인테리어 · 리모델링</i></span>
+      <span class="brand-text"><b>오하우</b><i>OHAU! · 인테리어 · 홈스타일링</i></span>
     </a>
     <div class="clock">
       <button class="install" id="installBtn" type="button">앱으로 설치</button>
@@ -293,7 +294,7 @@ footer b{color:var(--muted);font-weight:500}
 
   <section class="hero">
     <p class="eyebrow" id="heroDate">2026. 12. 03 THURSDAY · SEOUL</p>
-    <h1 id="heroTitle">오늘의 하우즈<span class="dot">.</span></h1>
+    <h1 id="heroTitle">오늘의 오하우<span class="dot">.</span></h1>
     <p class="lede" id="heroLede"></p>
     <div class="stats">
       <div class="stat"><b id="statDone">0 / 9</b><span id="statDoneLabel">오늘 루틴 완료</span></div>
@@ -370,7 +371,8 @@ footer b{color:var(--muted);font-weight:500}
   </div>
 
   <footer>
-    <b>하우즈(주)</b> · 김강민 팀장 · 데이터 갱신 <span id="updated">2026-12-03 01:20</span><br>
+    <b>오하우 OHAU!</b> · 김강민 팀장 · 데이터 갱신 <span id="updated">2026-12-03 01:20</span><br>
+    <span class="foot-tag">오! 우리 집, 더 예쁘게. 인테리어부터 홈스타일링까지, 우리 집의 모든 것</span><br>
     이 화면의 내용은 <b>data.json</b> 하나로 관리됩니다. 홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.
     <span id="iosHint"></span>
   </footer>
@@ -384,7 +386,7 @@ footer b{color:var(--muted);font-weight:500}
 </nav>
 
 <script>
-const DATA = {"updatedAt": "2026-12-06T08:18:00+09:00", "brand": {"name": "하우즈", "line": "인테리어 · 리모델링", "alias": "하우즈 리버민"}, "owner": {"name": "김강민", "role": "팀장"}, "todayNote": "오늘은 09:00 미사강변푸르지오 34평 부분시공 vs 올수리 블로그 원고 전달 · 10:00 SNS 전달, 현장공정표 v38.18 배포 완료", "tomorrowNote": "내일도 09:00 블로그 원고 전달 · 10:00 SNS 전달 — 주제는 오늘 16:00 사진·현장 주소 확인 후 확정", "tomorrowFoot": "블로그 09:00 원고 전달 · 인스타 10:00 전달", "routines": [{"time": "02:00", "title": "야간 타겟 단지 · 트렌드 스캔", "desc": "하남·강동·구리·성남·위례·남양주 신규 단지 2곳 및 자재·디자인 트렌드 조사", "tag": "리서치", "auth": "자동"}, {"time": "08:30", "title": "블로그 제목 사전 보고", "desc": "오늘 임시저장할 제목과 타겟 키워드 확정", "tag": "콘텐츠"}, {"time": "08:40", "title": "현장공정표 입금예정일 · 미수금 알림", "desc": "예정일 도래·미수금 현장 점검 및 보고", "tag": "정산", "auth": "자동"}, {"time": "09:00", "title": "네이버 블로그 원고 전달 · 구글 블로거 발행", "desc": "12/6 「하남 미사강변푸르지오 34평 인테리어, 10년차 아파트 부분시공 vs 올수리 비용 기준」 · 원고·이미지 전달", "tag": "콘텐츠", "auth": "검수"}, {"time": "10:00", "title": "인스타그램 릴스 전달 · 검수", "desc": "12/6 릴스·캡션 전달 (직접 업로드)", "tag": "SNS", "auth": "검수"}, {"time": "10:00", "title": "유튜브 쇼츠 · 네이버 클립 · 핀터레스트", "desc": "소재 수령·확인 후 업로드 및 핀 1~2장 자동 발행, 발행 URL·시각 보고", "tag": "SNS", "auth": "자동"}, {"time": "14:30", "title": "지식iN · 하남맘 모여라 소통", "desc": "지식iN 2건 순수 정보성 답변과 지역 카페 댓글", "tag": "소통", "auth": "자동"}, {"time": "16:00", "title": "내일 포스팅 사전 공유 · 사진 요청", "desc": "가제목·키워드·계획 공유, 사진 주시면 현장 주소(단지명)를 함께 확인", "tag": "콘텐츠"}, {"time": "17:00", "title": "블로그 품질검사", "desc": "검색 노출 · 저품질 점검, 방문자·조회 리포트", "tag": "점검"}, {"time": "매시간", "title": "네이버 폼 견적 신청 감시", "desc": "1시간 간격 확인, 새 신청이 들어오면 바로 알람", "tag": "영업", "hourly": true}], "highlights": [{"k": "전일 성과", "v": "현장공정표 v38.18 배포 완료 · 유튜브·핀터레스트·블로거 7호 발행"}, {"k": "오늘 09:00", "v": "미사강변푸르지오 34평 부분시공 vs 올수리 블로그 8호 원고 전달"}, {"k": "오늘 마감", "v": "12/6 마감 이벤트 3건 · 12/7 마감 서울온(1,500명) 응모 가능"}, {"k": "수동 확인", "v": "네이버 차단 유지 — 7호(6장)·8호 발행 및 폼(4BREtk7CObd) 직접 확인"}], "permissions": [{"k": "팀장 검수", "v": "네이버 블로그 · 인스타그램 — 제작·검수 후 팀장이 직접 업로드", "tone": "review"}, {"k": "자동 발행", "v": "구글 블로거 · 유튜브 쇼츠 · 네이버 클립 · 핀터레스트 · 지식iN · 하남맘 카페", "tone": "auto"}], "channels": [{"key": "naver", "name": "네이버 블로그", "handle": "하우즈 리버민", "url": "https://blog.naver.com/fdsa1244", "mark": "N", "tone": "green", "note": "09:00 임시저장", "auth": "검수"}, {"key": "form", "name": "견적 신청 폼", "handle": "4BREtk7CObd", "url": "https://form.naver.com/result/4BREtk7CObd", "mark": "폼", "tone": "bronze", "note": "매시간 확인"}, {"key": "kakao", "name": "카톡 오픈채팅", "handle": "1:1 상담", "url": "https://open.kakao.com/o/sNlpmxti", "mark": "K", "tone": "yellow", "note": "블로그·SNS 연결"}, {"key": "blogger", "name": "구글 블로거", "handle": "하우즈 인테리어", "url": "https://hhauz-interior.blogspot.com", "mark": "B", "tone": "orange", "note": "재가공 자동 발행", "auth": "자동"}, {"key": "youtube", "name": "유튜브", "handle": "하우즈 인테리어", "url": "https://www.youtube.com/@hhauz_interior", "mark": "▶", "tone": "red", "note": "쇼츠 1일 1편", "auth": "자동"}, {"key": "instagram", "name": "인스타그램", "handle": "하우즈 인테리어", "url": "https://www.instagram.com/hauz_interior/", "mark": "IG", "tone": "pink", "note": "10:00 전달 · 검수", "auth": "검수"}, {"key": "pinterest", "name": "핀터레스트", "handle": "하우즈 인테리어", "url": "https://kr.pinterest.com/hhauz_interior/", "mark": "P", "tone": "red", "note": "핀 1~2장 자동", "auth": "자동"}, {"key": "clip", "name": "네이버 클립", "handle": "하우즈 인테리어", "url": "https://clip.naver.com/@hhauz_interior", "mark": "C", "tone": "green", "note": "쇼츠 동시 자동", "auth": "자동"}], "pipeline": [{"label": "12/5 (토)", "date": "2026-12-05", "title": "주방 상판 3종 비교 (7호) · 거실 3안 인스타 릴스", "meta": "구글 블로거 7호·유튜브 쇼츠·핀터레스트 2건 발행 완료 · 네이버 7호 원고/이미지 6장 및 거실 릴스 전달 완료", "status": "전달 완료", "state": "done", "links": ["구글 블로거", "유튜브"]}, {"label": "12/6 (일) 09:00", "date": "2026-12-06", "title": "하남 미사강변푸르지오 34평, 10년차 아파트 부분시공 vs 올수리 비용 기준", "meta": "태그 30개·하단 링크 일치 점검 포함 · 원고·이미지 전달 후 팀장 직접 발행", "status": "준비 중", "state": "today", "links": ["네이버 블로그", "구글 블로거"]}, {"label": "12/6 (일) 10:00", "date": "2026-12-06", "title": "유튜브 쇼츠 · 핀터레스트 발행 및 인스타 릴스 전달", "meta": "블로그 8호 연계 숏폼 제작·발행 및 인스타 릴스·캡션 전달", "status": "예정", "state": "today", "links": ["인스타그램", "유튜브·클립"]}, {"label": "개발 완료", "date": "2026-12-06", "title": "현장공정표 v38.18 (마감재 2.1 · 공통 항목 관리 · 달력 직접 표시)", "meta": "13,277종 ID 보존 · 공통 7항목 적용공간/충돌보호/이력복원 배포 완료", "status": "배포 완료", "state": "done", "links": ["현장공정표"]}], "assets": [{"k": "상단 고정 캐러셀", "v": "3편 · 22장", "note": "브랜드 소개 / 아파트 전체 인테리어 / 주방·맞춤가구 · 검수 대기"}, {"k": "하이라이트 커버", "v": "5종", "note": "시공 사례 · 주방·가구 · 시공 과정 · 자재·디테일 · 견적 상담"}, {"k": "블로그 관리 DB", "v": "10시트", "note": "hauz-blog-master-db.xlsx · 5대 지역 53단지 · 키워드 66개"}, {"k": "예약", "v": "12/15", "note": "인스타 프로필 이름 → 하우즈 | 하남·수도권 인테리어 (변경 제한 해제)"}], "designSystem": ["크림·아이보리 바탕 + 다크브라운/블랙 리듬", "한글 명조체 · 영문 소문자 넓은 자간", "4:5 1080×1350 · 개별 슬라이드 원본", "피드 이미지 금액 표기 없이 · 실제 시공 사진만"]};
+const DATA = {"updatedAt": "2026-12-07T08:22:00+09:00", "brand": {"name": "오하우", "line": "인테리어 · 홈스타일링", "alias": "오하우 리버민"}, "owner": {"name": "김강민", "role": "팀장"}, "todayNote": "오늘은 08:30 블로그 제목 보고 · 09:00 원고 전달, 두산알프하임 타일 공정 시작(12/7~12/9), 현장공정표 v39.65 배포 완료", "tomorrowNote": "내일도 08:30 블로그 제목 보고 · 09:00 원고 전달 — 인스타 릴스·유튜브 쇼츠는 사진 수령 시에만 제작", "tomorrowFoot": "블로그 09:00 원고 전달 · 릴스/쇼츠 사진 수령 시 제작", "routines": [{"time": "02:00", "title": "야간 타겟 단지 · 트렌드 스캔", "desc": "하남·강동·구리·성남·위례·남양주 신규 단지 2곳 및 자재·디자인 트렌드 조사", "tag": "리서치", "auth": "자동"}, {"time": "08:30", "title": "블로그 제목 사전 보고", "desc": "오늘 임시저장할 제목과 타겟 키워드 확정", "tag": "콘텐츠"}, {"time": "08:40", "title": "현장공정표 입금예정일 · 미수금 알림", "desc": "예정일 도래·미수금 현장 점검 및 보고", "tag": "정산", "auth": "자동"}, {"time": "09:00", "title": "네이버 블로그 원고 전달 · 구글 블로거 발행", "desc": "08:30 제목 확정 후 09:00 원고·이미지·태그 30개 전달 (팀장 직접 발행)", "tag": "콘텐츠", "auth": "검수"}, {"time": "10:00", "title": "인스타 릴스 · 유튜브 쇼츠 · 핀터레스트", "desc": "인스타·유튜브는 사진 주실 때만 제작 (임의 제작 중단), 핀터레스트·SNS 소통 운영", "tag": "SNS", "auth": "검수"}, {"time": "14:30", "title": "지식iN · 하남맘 모여라 소통", "desc": "지식iN 2건 순수 정보성 답변과 지역 카페 댓글", "tag": "소통", "auth": "자동"}, {"time": "16:00", "title": "내일 포스팅 사전 공유 · 사진 요청", "desc": "가제목·키워드·계획 공유, 사진 주시면 현장 주소(단지명)를 함께 확인", "tag": "콘텐츠"}, {"time": "17:00", "title": "블로그 품질검사", "desc": "검색 노출 · 저품질 점검, 방문자·조회 리포트", "tag": "점검"}, {"time": "매시간", "title": "네이버 폼 견적 신청 감시", "desc": "1시간 간격 확인, 새 신청이 들어오면 바로 알람", "tag": "영업", "hourly": true}], "highlights": [{"k": "현장공정표", "v": "v39.65 라이브 배포 완료 (AS 접수 관리 개편 · 고객정보 입력 추가 · 백업 rev 563)"}, {"k": "오늘 현장", "v": "두산알프하임 타일(12/7~9, 그린타일) 시작 · 12/6 설비·방수 미완료 표기 확인 필요"}, {"k": "야간 리서치", "v": "위례롯데캐슬(1,673세대) · 다산 플루리움 2·4·5단지(3,526세대) · 욕실 300/600각"}, {"k": "수동 · 마감", "v": "네이버 차단 유지(폼·적립 수동) · 오늘 마감 고용부(50만)·국립중앙도서관 이벤트"}], "permissions": [{"k": "팀장 검수", "v": "네이버 블로그 · 인스타그램 — 제작·검수 후 팀장이 직접 업로드", "tone": "review"}, {"k": "자동 발행", "v": "구글 블로거 · 유튜브 쇼츠 · 네이버 클립 · 핀터레스트 · 지식iN · 하남맘 카페", "tone": "auto"}], "channels": [{"key": "naver", "name": "네이버 블로그", "handle": "오하우 리버민", "url": "https://blog.naver.com/fdsa1244", "mark": "N", "tone": "green", "note": "09:00 임시저장", "auth": "검수"}, {"key": "form", "name": "견적 신청 폼", "handle": "4BREtk7CObd", "url": "https://form.naver.com/result/4BREtk7CObd", "mark": "폼", "tone": "bronze", "note": "매시간 확인"}, {"key": "kakao", "name": "카톡 오픈채팅", "handle": "1:1 상담", "url": "https://open.kakao.com/o/sNlpmxti", "mark": "K", "tone": "yellow", "note": "블로그·SNS 연결"}, {"key": "blogger", "name": "구글 블로거", "handle": "오하우 인테리어", "url": "https://hhauz-interior.blogspot.com", "mark": "B", "tone": "orange", "note": "재가공 자동 발행", "auth": "자동"}, {"key": "youtube", "name": "유튜브", "handle": "오하우 인테리어", "url": "https://www.youtube.com/@hhauz_interior", "mark": "▶", "tone": "red", "note": "쇼츠 1일 1편", "auth": "자동"}, {"key": "instagram", "name": "인스타그램", "handle": "오하우 인테리어", "url": "https://www.instagram.com/hauz_interior/", "mark": "IG", "tone": "pink", "note": "10:00 전달 · 검수", "auth": "검수"}, {"key": "pinterest", "name": "핀터레스트", "handle": "오하우 인테리어", "url": "https://kr.pinterest.com/hhauz_interior/", "mark": "P", "tone": "red", "note": "핀 1~2장 자동", "auth": "자동"}, {"key": "clip", "name": "네이버 클립", "handle": "오하우 인테리어", "url": "https://clip.naver.com/@hhauz_interior", "mark": "C", "tone": "green", "note": "쇼츠 동시 자동", "auth": "자동"}], "pipeline": [{"label": "12/7 (월) 현장", "date": "2026-12-07", "title": "두산알프하임 타일 공정 시작 (12/7 ~ 12/9)", "meta": "그린타일 정재훈 · 서아세라믹 차서연 / 어제(12/6) 설비·방수 완료 여부 체크", "status": "진행 중", "state": "today", "links": ["현장공정표"]}, {"label": "12/7 (월) 08:30 · 09:00", "date": "2026-12-07", "title": "블로그 8호 제목 보고 및 원고·이미지·태그 30개 전달", "meta": "08:30 제목 사전 보고 후 09:00 원고 전달 (팀장 직접 발행) · 구글 블로거 발행", "status": "준비 중", "state": "today", "links": ["네이버 블로그", "구글 블로거"]}, {"label": "12/7 (월) SNS", "date": "2026-12-07", "title": "인스타 릴스·유튜브 쇼츠 — 사진 수령 시 제작", "meta": "사진 주실 때만 제작 전환 · 핀터레스트 및 인스타 소통 유지", "status": "대기", "state": "done", "links": ["인스타그램", "유튜브"]}, {"label": "개발 완료", "date": "2026-12-07", "title": "현장공정표 v39.65 (AS 접수 관리 개편 · 고객정보 입력 · 햅틱)", "meta": "AS 1줄 목록·카톡/문자·커스텀 공종 시트·현장 요청 상세·고객정보 자동 불러오기 배포 완료", "status": "배포 완료", "state": "done", "links": ["현장공정표"]}], "assets": [{"k": "상단 고정 캐러셀", "v": "3편 · 22장", "note": "브랜드 소개 / 아파트 전체 인테리어 / 주방·맞춤가구 · 검수 대기"}, {"k": "하이라이트 커버", "v": "5종", "note": "시공 사례 · 주방·가구 · 시공 과정 · 자재·디테일 · 견적 상담"}, {"k": "블로그 관리 DB", "v": "10시트", "note": "hauz-blog-master-db.xlsx · 5대 지역 53단지 · 키워드 66개"}, {"k": "예약", "v": "12/15", "note": "인스타 프로필 이름 → 오하우 | 하남·수도권 인테리어 (변경 제한 해제)"}], "designSystem": ["크림·아이보리 바탕 + 다크브라운/블랙 리듬", "한글 명조체 · 영문 소문자 넓은 자간", "4:5 1080×1350 · 개별 슬라이드 원본", "피드 이미지 금액 표기 없이 · 실제 시공 사진만"]};
 
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
@@ -465,7 +467,7 @@ function renderTimeline(){
   $('#statDone').textContent = viewDay==='today' ? `${done} / ${total}` : `0 / ${total}`;
   $('#statDoneLabel').textContent = viewDay==='today' ? '오늘 루틴 완료' : '내일 루틴 (예정)';
   $('#statNextLabel').textContent = viewDay==='today' ? '다음 자동 실행' : '내일 첫 실행';
-  $('#heroTitle').innerHTML = viewDay==='today' ? '오늘의 하우즈<span class="dot">.</span>' : '내일의 하우즈<span class="dot">.</span>';
+  $('#heroTitle').innerHTML = viewDay==='today' ? '오늘의 오하우<span class="dot">.</span>' : '내일의 오하우<span class="dot">.</span>';
   if(viewDay==='tomorrow'){
     const d=new Date(); d.setDate(d.getDate()+1);
     const p2=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);

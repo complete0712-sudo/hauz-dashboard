@@ -1,7 +1,7 @@
 {
-  "name": "하우즈 대시보드",
-  "short_name": "하우즈",
-  "description": "하우즈(주) 인테리어 · 리모델링 운영 대시보드",
+  "name": "오하우 대시보드",
+  "short_name": "오하우",
+  "description": "오하우(OHAU!) 인테리어 · 홈스타일링 운영 대시보드",
   "lang": "ko-KR",
   "dir": "ltr",
   "start_url": "./index.html",

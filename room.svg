@@ -1,4 +1,4 @@
-<svg id="roomSvg" class="room-svg" viewBox="0 0 1110 838" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="하우즈 인테리어 아이소메트릭 도면">
+<svg id="roomSvg" class="room-svg" viewBox="0 0 1110 838" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="오하우 인테리어 아이소메트릭 도면">
 <defs>
   <linearGradient id="walnut" x1="0" y1="0" x2="0.35" y2="1">
     <stop offset="0" stop-color="#6E523C"/><stop offset="0.5" stop-color="#5B4230"/><stop offset="1" stop-color="#48331F"/>
